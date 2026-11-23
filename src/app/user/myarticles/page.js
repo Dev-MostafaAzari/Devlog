@@ -25,7 +25,7 @@ const MyArticle = async ({searchParams}) => {
                     <h3>MyArticles</h3>
                 </div>
                 <hr className="border-gray-500/35"/>
-                {articles ? 
+                {articles.length ? 
                     <div className="w-full min-h-[500px] md:min-h-[600px] relative">
                         <div className="ArticlesContainer">
                             {articles.map(item =>(

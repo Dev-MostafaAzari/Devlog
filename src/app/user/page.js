@@ -44,7 +44,7 @@ const Dashboard = async () => {
                         </div>
                         <div className="RecentArticlesContainer">
                             {/* articles part */}
-                            {data.recent.length !== 0 ? 
+                            {data.recent.length ? 
                                 (data.recent.map((item)=>(
                                     <div key={item.id} className="w-full p-[10px] flex items-center">
                                         <div className="flex-1">
