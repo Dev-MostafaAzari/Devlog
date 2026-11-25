@@ -41,16 +41,16 @@ const NavbarLinks = () => {
                 <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
             </div>
             <div className="flex flex-col">
-                <Link className={`${pathName === "/Articles" ? "text-blue-900" : ""}`} href={"/"}>Articles</Link>
-                <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/Articles" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
+                <Link className={`${pathName === "/articles" ? "text-blue-900" : ""}`} href={"/articles"}>Articles</Link>
+                <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/articles" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
             </div>
             <div className="flex flex-col">
-                <Link className={`${pathName === "/Categoryes" ? "text-blue-900" : ""}`} href={"/"}>Categoryes</Link>
-                <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/Categoryes" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
+                <Link className={`${pathName === "/categoryes" ? "text-blue-900" : ""}`} href={"/"}>Categoryes</Link>
+                <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/categoryes" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
             </div>
             <div className="flex flex-col">
-                <Link className={`${pathName === "/About" ? "text-blue-900" : ""}`} href={"/"}>About</Link>
-                <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/About" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
+                <Link className={`${pathName === "/about" ? "text-blue-900" : ""}`} href={"/"}>About</Link>
+                <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/about" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
             </div>
         </div>
     );
