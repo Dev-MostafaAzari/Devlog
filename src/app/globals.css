@@ -16,7 +16,7 @@
 {
     /* Main Parents*/
     .MainContainer {
-        @apply w-screen h-[calc(100vh-175px)] md:h-[calc(100vh-100px)] overflow-y-scroll md:scrollbar-none relative xl:flex xl:justify-center
+        @apply w-screen h-[calc(100vh-175px)] md:h-[calc(100vh-100px)] overflow-y-scroll md:scrollbar-none relative xl:flex xl:justify-center scrollbar-none
     };
 
     /* ---userRoutesParent---*/
