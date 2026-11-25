@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import DashboardLoading from "../components/Loading/dashboardLoading";
+import DashboardLoading from "./components/dashboardLoading";
 import { Suspense } from "react";
 
 const cookie = await cookies();

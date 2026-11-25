@@ -1,6 +1,6 @@
 "use client";
 
-import Tiptap from "@/app/components/TitTap";
+import Tiptap from "@/app/user/addarticle/components/TitTap";
 import { FileText, Globe, ImagePlus, LayoutGridCircles, PencilLine } from "lucide-react";
 import { useEffect, useState } from "react";
 import {z} from "zod";

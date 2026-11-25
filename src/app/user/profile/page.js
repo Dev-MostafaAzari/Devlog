@@ -5,7 +5,7 @@ import { loginUser } from "../../redux/features/LoginSlice";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { CircleUserRound, Upload } from "lucide-react";
-import ProfileLoading from "../../components/Loading/ProfileLoading";
+import ProfileLoading from "./components/ProfileLoading";
 import {z} from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";

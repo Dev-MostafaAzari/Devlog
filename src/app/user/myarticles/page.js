@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import Pagination from "@/app/components/pagination";
 import { Suspense } from "react";
-import MyArticlesLoading from "@/app/components/Loading/myArticlesLoading";
+import MyArticlesLoading from "@/app/user/myarticles/components/myArticlesLoading";
 
 const cookie = await cookies();
 const getArticles = async (page)=>{

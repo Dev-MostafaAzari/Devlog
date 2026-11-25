@@ -8,7 +8,7 @@ import { RegisterUser } from "../redux/features/RegisterSlice";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import SignInLoading from "../components/Loading/SignInLoading";
-import AlertRegister from "../components/Alerts/AlertRegister";
+import AlertRegister from "./components/AlertRegister";
 
 
 const schema = z.object({

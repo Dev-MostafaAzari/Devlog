@@ -1,5 +1,5 @@
 "use client";
-import AlertLogin from "../components/Alerts/AlertLogin";
+import AlertLogin from "./components/AlertLogin";
 import SignInLoading from "../components/Loading/SignInLoading";
 import { useEffect, useState } from "react";
 import { useDispatch , useSelector } from "react-redux";
