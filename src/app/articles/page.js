@@ -1,10 +1,45 @@
+import Image from "next/image";
+import AriticleSidebar from "./components/sidebar";
+import Link from "next/link";
+import { CalendarDays, ClockCheck } from "lucide-react";
+
 const Articles = () => {
     return (
-        <div className="MainContainer">
+        <main className="MainContainer">
             <div className="w-full h-full md:flex md:flex-row xl:w-[1366px] xl:p-[10px]">
-                articles
+                <AriticleSidebar/>
+                {/* ArticleContent */}
+                <section className="ArticlePageArticleContainer">
+                    <section className="w-full min-h-[150px] md:min-h-[400px] relative">
+                        <Image src={"/images/Articles.png"} fill sizes="100vw" className="object-center rounded-md" alt="Page"/>
+                        <div className="relative z-10 flex flex-col justify-center w-[50%] h-full pl-[10px] md:pl-[20px]">
+                            <span className="text-blue-700 font-bold text-[12px] md:text-[22px]">Articles</span>
+                            <h2 className="font-bold text-gray-800 text-[20px] md:text-[32px]">All Articles</h2>
+                            <p className="text-[12px] text-gray-600/60 md:text-[20px]">Expelore our latests articles about web development</p>
+                        </div>
+                    </section>
+                    <div className="w-full flex justify-between items-center">
+                        <span className="text-gray-700 font-medium text-[20px]">Articles</span>
+                    </div>
+                    <section className="w-full grow grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[20px]">
+                        <Link href={"/"} className="flex flex-col shadow-gray-600/40 hover:shadow-gray-600/60 shadow-md transition-all duration-500 rounded-md h-[250px] overflow-hidden">
+                            <div className="flex-3 bg-blue-400 relative">
+                                <Image src={"/images/register.jpg"} fill sizes="100vw" className="object-cover" alt="cat"/>
+                            </div>
+                            <div className="flex-2 flex flex-col relative bg-blue-300/35">
+                                <span className="absolute h-[35] text-blue-600 font-medium bg-white top-[-15px] left-[5px] p-[5px] rounded-lg">React</span>
+                                <h2 className="font-bold text-gray-800 text-[20px] p-[15px] pb-[0] truncate">fadasdasddsadadasdadasdadasdasssssss</h2>
+                                <p className="font-medium text-gray-600/60 truncate pl-[15px] pr-[15px]">sdasdasdadadhdghagdhjgahjdgjashdghasdgdsadasdasdadasdasda</p>
+                                <div className="w-full flex grow items-end gap-[10px] pl-[10px] pb-[5px]">
+                                    <span className="flex items-center gap-[3px] text-gray-600/60 text-[12px] font-medium"><CalendarDays width={20} height={20}/>10/2/2025</span>
+                                    <span className="flex items-center gap-[3px] text-gray-600/60 text-[12px] font-medium"><ClockCheck width={20} height={20}/>10 minute read</span>
+                                </div>
+                            </div>
+                        </Link>
+                    </section>
+                </section>
             </div>
-        </div>
+        </main>
     );
 }
  

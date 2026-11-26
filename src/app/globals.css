@@ -27,6 +27,18 @@
 
 @layer components 
 {
+    /*-----ArticlesPage-----*/
+
+    /*Articlebase*/
+    .ArticlePageArticleContainer
+    {
+        @apply min-h-full md:flex-3 flex flex-col gap-[10px] p-[10px] md:p-[15px] shadow-gray-600/40 shadow-sm rounded-md overflow-scroll md:scrollbar-none 
+    };
+    /*ArticlePageSidebar*/
+    .ArticlePageSidebar
+    {
+        @apply hidden min-h-full md:flex-1 md:flex md:flex-col bg-amber-800 p-[10px]
+    };
     
     /* ----Login&&Register---- */
     /* Forms Elements */
