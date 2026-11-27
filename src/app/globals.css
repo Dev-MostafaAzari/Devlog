@@ -37,7 +37,7 @@
     /*ArticlePageSidebar*/
     .ArticlePageSidebar
     {
-        @apply hidden min-h-full md:flex-1 md:flex md:flex-col bg-amber-800 p-[10px]
+        @apply hidden min-h-full md:flex-1 md:flex md:flex-col p-[10px] md:pt-[15px] gap-[20px]
     };
     
     /* ----Login&&Register---- */

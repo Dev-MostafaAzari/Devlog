@@ -10,17 +10,18 @@ const Articles = () => {
                 <AriticleSidebar/>
                 {/* ArticleContent */}
                 <section className="ArticlePageArticleContainer">
-                    <section className="w-full min-h-[150px] md:min-h-[400px] relative">
+                    <section className="w-full flex items-center min-h-[200px] md:min-h-[300px] lg:min-h-[400px] relative">
                         <Image src={"/images/Articles.png"} fill sizes="100vw" className="object-center rounded-md" alt="Page"/>
-                        <div className="relative z-10 flex flex-col justify-center w-[50%] h-full pl-[10px] md:pl-[20px]">
-                            <span className="text-blue-700 font-bold text-[12px] md:text-[22px]">Articles</span>
-                            <h2 className="font-bold text-gray-800 text-[20px] md:text-[32px]">All Articles</h2>
-                            <p className="text-[12px] text-gray-600/60 md:text-[20px]">Expelore our latests articles about web development</p>
+                        <div className="z-10 flex flex-col justify-center w-[50%] h-full pl-[10px] md:pl-[20px]">
+                            <span className="text-blue-700 font-bold text-[12px] md:text-[18px] lg:text-[22px]">Articles</span>
+                            <h2 className="font-bold text-gray-800 text-[20px] md:text-[28px] lg:text-[32px]">All Articles</h2>
+                            <p className="text-[12px] md:text-[18px] lg:text-[20px] text-gray-600/60">Expelore our latests articles about web development</p>
                         </div>
                     </section>
                     <div className="w-full flex justify-between items-center">
                         <span className="text-gray-700 font-medium text-[20px]">Articles</span>
                     </div>
+                    <hr className="border-gray-500/50"/>
                     <section className="w-full grow grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[20px]">
                         <Link href={"/"} className="flex flex-col shadow-gray-600/40 hover:shadow-gray-600/60 shadow-md transition-all duration-500 rounded-md h-[250px] overflow-hidden">
                             <div className="flex-3 bg-blue-400 relative">
