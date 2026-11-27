@@ -3,7 +3,8 @@ import AriticleSidebar from "./components/sidebar";
 import Link from "next/link";
 import { CalendarDays, ClockCheck } from "lucide-react";
 
-const Articles = () => {
+const Articles = async ({searchParams}) => {
+    const {cat} = await searchParams;
     return (
         <main className="MainContainer">
             <div className="w-full h-full md:flex md:flex-row xl:w-[1366px] xl:p-[10px]">
