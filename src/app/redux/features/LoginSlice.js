@@ -1,5 +1,6 @@
+
+import { privateRequest } from "@/app/lib/axios";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 
 const initialState = {
     isLogedIn : false,
@@ -14,7 +15,7 @@ const initialState = {
 
 const loginUser = createAsyncThunk("login/loginUser", async (_,{rejectWithValue})=>{
     try {
-        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}users/me`,{withCredentials:true});
+        const response = await privateRequest.get(`users/me`);
         
         return response.data;
         
@@ -27,7 +28,7 @@ const loginUser = createAsyncThunk("login/loginUser", async (_,{rejectWithValue}
 
 const LoginUserWithPass = createAsyncThunk("login/LoginUserWithPass",async ({mobile,password},{rejectWithValue})=>{
     try {
-        const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}users/login`,{mobile : mobile , password : password},{withCredentials:true});
+        const response = await privateRequest.post(`users/login`,{mobile : mobile , password : password});
         return response.data;
     } catch (error) {
         const errorMessage = error.response.data;
@@ -37,7 +38,7 @@ const LoginUserWithPass = createAsyncThunk("login/LoginUserWithPass",async ({mob
 
 const LogoutUser = createAsyncThunk("login/logoutUser",async(_,{rejectWithValue})=>{
     try {
-        const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}users/me/logout`,{},{withCredentials:true});
+        const response = await privateRequest.post(`users/me/logout`);
         return response.data;
     } catch (error) {
         const ErrorMessage = error.response.data;
