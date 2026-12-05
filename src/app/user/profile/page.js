@@ -57,7 +57,9 @@ const Profile = () => {
                             <div className="flex p-[10px] justify-between flex-col md:flex-row">
                                 <div className="flex gap-[10px]">
                                     {data.image ?
-                                        <Image src={`${process.env.NEXT_PUBLIC_API_URL_IMAGE}${data?.image}`} width={100} height={100} sizes="100vw" alt="profilePic" className="w-[100px] h-[100px] object-content rounded-[50%]"/>
+                                        <div className="relative w-[100px]! rounded-[50%] overflow-hidden">
+                                            <Image src={`${process.env.NEXT_PUBLIC_API_URL_IMAGE}${data?.image}`} fill sizes="100vw" alt="profilePic" className="object-center rounded-[50%]"/>
+                                        </div>
                                         :
                                         <div className="w-[100px] h-[100px] rounded-[50%]">
                                             <CircleUserRound size={100} color="#393646" strokeWidth={1}/>

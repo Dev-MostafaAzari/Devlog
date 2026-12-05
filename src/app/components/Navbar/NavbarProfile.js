@@ -27,7 +27,9 @@ const NavbarProfile = () => {
                 (isLogedIn ? 
                     <Link href={"/user"}>
                         {data.image ? 
-                            <Image src={`${process.env.NEXT_PUBLIC_API_URL_IMAGE}${data?.image}`} width={40} height={40} alt="profilePic" className="rounded-[50%] w-[40px] h-[40px] object-content"/>
+                            <div className="relative w-[40px] h-[40px] overflow-hidden">
+                                <Image src={`${process.env.NEXT_PUBLIC_API_URL_IMAGE}${data?.image}`} fill alt="profilePic" className="rounded-[50%] object-center"/>
+                            </div>
                             :
                             <CircleUserRound size={40} color="#393646" strokeWidth={1}/>
                         }
