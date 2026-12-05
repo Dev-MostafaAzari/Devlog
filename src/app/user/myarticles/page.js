@@ -4,16 +4,18 @@ import { cookies } from "next/headers";
 import Pagination from "@/app/components/pagination";
 import { Suspense } from "react";
 import MyArticlesLoading from "@/app/user/myarticles/components/myArticlesLoading";
+import { privateRequest } from "@/app/lib/axios";
 
+// getting my articles request
 const cookie = await cookies();
+const accessToken = cookie.get("accessToken")?.value;
 const getArticles = async (page)=>{
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}articles/me/myArticles?page=${page}`,{credentials:"include",cache:"no-cache",headers:{Cookie : cookie.toString()}});
-    if(!response.ok)
-    {
-        throw new Error("Faild to fetch Articles");
+    try {
+        const response = await privateRequest.get(`articles/me/myArticles?page=${page}`,{headers:{Cookie:`accessToken=${accessToken}`}});
+        return response.data;
+    } catch (error) {
+        console.log(error.response.data)
     }
-    const data = await response.json();
-    return data;
 }
 
 const MyArticle = async ({searchParams}) => {
