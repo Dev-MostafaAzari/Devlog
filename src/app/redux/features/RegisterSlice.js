@@ -1,5 +1,5 @@
+import { privateRequest } from "@/app/lib/axios";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 
 const initialState = {
     isLoading : false,
@@ -10,7 +10,7 @@ const initialState = {
 
 const RegisterUser = createAsyncThunk("register/RegisterUser",async ({name , mobile , password},{rejectWithValue})=>{
     try {
-        const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}users/signIn`,{name:name,mobile:mobile,password:password},{withCredentials:true});
+        const response = await privateRequest.post(`users/signIn`,{name:name,mobile:mobile,password:password});
         return response.data;
     } catch (error) {
         const errorMessage = error.response.data;
