@@ -31,6 +31,11 @@ const LoginUserWithPass = createAsyncThunk("login/LoginUserWithPass",async ({mob
         const response = await privateRequest.post(`users/login`,{mobile : mobile , password : password});
         return response.data;
     } catch (error) {
+        if(error.status == 429)
+        {
+            return rejectWithValue(error.response.data.message)
+        }
+        console.log(error.response.data)
         const errorMessage = error.response.data;
         return rejectWithValue(errorMessage);
     }

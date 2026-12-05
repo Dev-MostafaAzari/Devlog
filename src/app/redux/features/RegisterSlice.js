@@ -18,6 +18,10 @@ const RegisterUser = createAsyncThunk("register/RegisterUser",async ({name , mob
         {
             return rejectWithValue(errorMessage);
         }
+        if(error.status == 429)
+        {
+            return rejectWithValue(error.response.data.message);
+        }
         return rejectWithValue(error.code);
     }
 });
