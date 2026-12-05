@@ -1,6 +1,6 @@
+import { privateRequest } from "@/app/lib/axios";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 
 
 const initialState = {
@@ -21,7 +21,7 @@ const UpdateUser = createAsyncThunk("userSlice/UpdateUser",async({firstname,last
     formData.append("image",image);
 
     try {
-        const response = await axios.put(`${process.env.NEXT_PUBLIC_API_URL}users/me/profile`,formData,{withCredentials:true});
+        const response = await privateRequest.put(`users/me/profile`,formData);
         return response.data
     } catch (error) {
         rejectWithValue(error.response.data)
