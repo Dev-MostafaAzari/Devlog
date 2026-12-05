@@ -1,5 +1,5 @@
+import { privateRequest } from "@/app/lib/axios";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 
 const initialState = {
     loading : false,
@@ -16,9 +16,7 @@ const createArticle = createAsyncThunk("article/createArticle", async ({title,st
     formData.append("image",image);
     formData.append("content",content);
     try {
-        const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}articles/me/article/create`,
-        formData,
-        {withCredentials:true});
+        const response = await privateRequest.post(`articles/me/article/create`,formData);
         return response.data;
     } catch (error) {
         return rejectWithValue(error.response.data);
