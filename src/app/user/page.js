@@ -3,16 +3,18 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import DashboardLoading from "./components/dashboardLoading";
 import { Suspense } from "react";
+import { privateRequest } from "../lib/axios";
 
+//getting dashboard Data
 const cookie = await cookies();
+const accessToken = cookie.get("accessToken")?.value;
 const getDashboardData = async ()=>{
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}articles/me/dashboard`,{credentials:"include",cache:"no-cache",headers:{Cookie : cookie.toString()}});
-    if(!res.ok)
-    {
-        console.log("error")
-    }
-    const data = await res.json();
-    return data;
+    try {
+        const response = await privateRequest.get("articles/me/dashboard",{headers:{Cookie : `accessToken=${accessToken}`}});
+        return response.data;
+    } catch (error) {
+        console.log(error.response.data)
+    } 
 }
 
 const Dashboard = async () => {
