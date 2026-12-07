@@ -2,7 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
 import ButtomNavigation from "./components/BottomNavigation";
-import ReduxProvider from "./redux/provider";
+import Providers from "./providers";
 import MobileSidebar from "./components/Sidebar/mobileSidebar";
 
 const geistSans = Geist({
@@ -27,12 +27,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="overflow-hidden">
-        <ReduxProvider>
+        <Providers>
           <Navbar/>
           {children}
           <ButtomNavigation/>
           <MobileSidebar/>
-        </ReduxProvider>
+        </Providers>
       </body>
     </html>
   );
