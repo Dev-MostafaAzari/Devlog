@@ -7,7 +7,7 @@ const Articles = async ({searchParams}) => {
     const {cat} = await searchParams;
     return (
         <main className="MainContainer">
-            <div className="w-full h-full md:flex md:flex-row xl:w-[1366px] xl:p-[10px]">
+            <div className="w-full min-h-full md:flex md:flex-row xl:w-[1366px] xl:p-[10px]">
                 <AriticleSidebar/>
                 {/* ArticleContent */}
                 <section className="ArticlePageArticleContainer">
@@ -24,15 +24,17 @@ const Articles = async ({searchParams}) => {
                     </div>
                     <hr className="border-gray-500/50"/>
                     <section className="w-full grow grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[20px]">
-                        <Link href={"/"} className="flex flex-col shadow-gray-600/40 hover:shadow-gray-600/60 shadow-md transition-all duration-500 rounded-md h-[250px] overflow-hidden">
-                            <div className="flex-3 bg-blue-400 relative">
+                        <Link href={"/"} className="flex flex-col gap-[5px] min-h-[400px] lg:min-h-[500px] shadow-gray-600/40 hover:shadow-gray-600/60 shadow-md transition-all duration-500 rounded-md h-[250px] overflow-hidden">
+                            <div className="w-full h-[200px] bg-blue-400 relative">
                                 <Image src={"/images/register.jpg"} fill sizes="100vw" className="object-cover" alt="cat"/>
                             </div>
-                            <div className="flex-2 flex flex-col relative bg-blue-300/35">
-                                <span className="absolute h-[35] text-blue-600 font-medium bg-white top-[-15px] left-[5px] p-[5px] rounded-lg">React</span>
-                                <h2 className="font-bold text-gray-800 text-[20px] p-[15px] pb-[0] truncate">fadasdasddsadadasdadasdadasdasssssss</h2>
-                                <p className="font-medium text-gray-600/60 truncate pl-[15px] pr-[15px]">sdasdasdadadhdghagdhjgahjdgjashdghasdgdsadasdasdadasdasda</p>
-                                <div className="w-full flex grow items-end gap-[10px] pl-[10px] pb-[5px]">
+                            <div className="grow flex flex-col gap-[10px]">
+                                <div className="w-full pl-[10px]">
+                                    <span className="text-[#1565c0] p-[4px_10px] font-medium bg-[#e3f2fd] rounded-lg">React</span>
+                                </div>
+                                <h2 className="font-bold text-[#1565c0] text-[20px] pl-[20px] truncate">fadasdasddsadadasdadasdadasdasssssss</h2>
+                                <p className="font-medium text-gray-600/60 line-clamp-1 md:line-clamp-2 lg:line-clamp-4 break-all pl-[20px] pr-[15px]">sdasdasdadadhdghagdhjgahjdgjashdghasdgdssdadajsdajdkjahdkjahdkjhaskdjhakjdhkajsdhkjahsdkjahsdkjahsdkjahsdkjhakdjdsjkahdkjhakdjhaksdjhkajdhkasjdjdhsakjdhkajdhkajsdhkajsdhjahsdkajsdhkjsahdkjasdadasdasdadasdasda</p>
+                                <div className="w-full flex grow items-end gap-[10px] pl-[20px] pb-[5px]">
                                     <span className="flex items-center gap-[3px] text-gray-600/60 text-[12px] font-medium"><CalendarDays width={20} height={20}/>10/2/2025</span>
                                     <span className="flex items-center gap-[3px] text-gray-600/60 text-[12px] font-medium"><ClockCheck width={20} height={20}/>10 minute read</span>
                                 </div>

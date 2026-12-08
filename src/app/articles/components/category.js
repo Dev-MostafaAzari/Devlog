@@ -11,7 +11,7 @@ const Category = () => {
     return (
         <div className="w-full flex flex-col gap-[5px]">
            {categoryes.map(item => (
-                <Link key={item.id} className={`font-medium p-[10px] rounded-lg ${params.toString() == item.category ? "bg-blue-400/40" : ""} `} href={item.link}>{item.title}</Link>
+                <Link key={item.id} className={`rounded-lg px-4 py-2.5 text-sm lg:text-medium font-medium text-blue-900 transition duration-200 hover:text-blue-700 ${params.toString() == item.category ? "bg-blue-400/40" : ""} `} href={item.link}>{item.title}</Link>
             ))}
         </div>
     );
