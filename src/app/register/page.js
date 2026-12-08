@@ -59,30 +59,30 @@ const Register = () => {
                         </div>
                         <form onSubmit={handleSubmit(onSubmit)} className="w-full h-full flex-3 flex flex-col gap-[5px]">
                             <div className="FormInputContainers">
-                                <span>
+                                <label>
                                     Username
-                                </span>
+                                </label>
                                 <input {...register("name")} type="text" className="FormInputsStyle" placeholder="Enter Username"/>
                                 <span>{errors.name?.message}</span>
                             </div>
                             <div className="FormInputContainers">
-                                <span>
+                                <label>
                                     Phone Number
-                                </span>
+                                </label>
                                 <input {...register("mobile")} type="text" className="FormInputsStyle" placeholder="Enter Mobile"/>
                                 <span>{errors.mobile?.message}</span>
                             </div>
                             <div className="FormInputContainers">
-                                <span>
+                                <label>
                                     Password
-                                </span>
+                                </label>
                                 <input {...register("password")} type="password" className="FormInputsStyle" placeholder="Enter Password"/>
                                 <span>{errors.password?.message}</span>
                             </div>
                             <div className="FormInputContainers">
-                                <span>
+                                <label>
                                     Confirm Password
-                                </span>
+                                </label>
                                 <input {...register("confirmPassword")} type="password" className="FormInputsStyle" placeholder="Confirm Password"/>
                                 <span>{errors.confirmPassword?.message}</span>
                             </div>

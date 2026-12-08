@@ -40,15 +40,15 @@ const UserLogin = () => {
                         </div>
                         <form onSubmit={(e)=>{submit(e)}} className="w-full h-full flex-3 md:flex-2 flex flex-col gap-[5px]">
                             <div className="FormInputContainers">
-                                <span>
+                                <label>
                                     Phone Number
-                                </span>
+                                </label>
                                 <input type="text" value={mobile} onChange={(e)=>{setMobile(e.target.value)}} className="FormInputsStyle" placeholder="Phone Number" required/>
                             </div>
                             <div className="FormInputContainers">
-                                <span>
+                                <label>
                                     Password
-                                </span>
+                                </label>
                                 <input type="password" value={password} onChange={(e)=>{setPassword(e.target.value)}} className="FormInputsStyle" placeholder="Password" required/>
                             </div>
                             <div className="flex justify-end items-center p-[10px]">
