@@ -32,12 +32,12 @@
     /*Articlebase*/
     .ArticlePageArticleContainer
     {
-        @apply min-h-full md:flex-3 flex flex-col gap-[10px] p-[10px] md:p-[15px] shadow-gray-600/40 shadow-sm rounded-md overflow-scroll md:scrollbar-none bg-linear-[135deg,#e3f2fd,#ffffff]
+        @apply md:w-[70%] min-h-full flex flex-col gap-[10px] p-[10px] md:p-[15px] shadow-gray-600/40 shadow-sm rounded-md overflow-scroll md:scrollbar-none bg-linear-[135deg,#e3f2fd,#ffffff]
     };
     /*ArticlePageSidebar*/
     .ArticlePageSidebar
     {
-        @apply hidden min-h-[500px] md:flex-1 md:flex md:flex-col p-[10px] md:pt-[15px] gap-[20px] 
+        @apply hidden min-h-[500px] md:w-[30%] md:flex md:flex-col p-[10px] md:pt-[15px] gap-[20px] 
     };
     
     /* ----Login&&Register---- */
