@@ -34,12 +34,12 @@ const Articles = async ({searchParams}) => {
                                 </div>
                                 <h2 className="font-bold text-[#1565c0] text-[20px] p-[0px_20px] truncate">fadasdasddsadadasdadasdadasdasssssss</h2>
                                 <p className="text-sm font-semibold text-[#5b6b80] leading-[1.7] line-clamp-2 lg:line-clamp-4 break-all pl-[20px] pr-[15px]">sdasdasdadadhdghagdhjgahjdgjashdghasdgdssdadajsdajdkjahdkjahdkjhaskdjhakjdhkajsdhkjahsdkjahsdkjahsdkjahsdkjhakdjdsjkahdkjhakdjhaksdjhkajdhkasjdjdhsakjdhkajdhkajsdhkajsdhjahsdkajsdhkjsahdkjasdadasdasdadasdasda</p>
-                                <div className="w-full flex grow justify-between items-end gap-[10px] p-[5px]">
-                                    <div className="flex gap-[10px] text-[10px] lg:text-[14px]">
+                                <div className="w-full flex grow justify-between items-end gap-[10px] p-[5px_3px] lg:p-[5px]">
+                                    <div className="flex gap-[5px] text-[10px] lg:text-[14px]">
                                         <span className="flex items-center gap-[3px] text-gray-600/60  font-sm"><CalendarDays width={15} height={15}/>10/2/2025</span>
                                         <span className="flex items-center gap-[3px] text-gray-600/60  font-sm"><ClockCheck width={15} height={15}/>10 minute read</span>
                                     </div>
-                                    <div className="p-[4px_10px]">
+                                    <div className="flex">
                                         <Link href={"/"} className="p-[7px_5px] lg:p-[7px_10px] text-[12px] lg:text-[14px] bg-[#2196f3] hover:bg-[#1976d2] text-amber-50 rounded-2xl">Read More</Link>
                                     </div>
                                 </div>
