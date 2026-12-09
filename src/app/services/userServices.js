@@ -1,0 +1,35 @@
+import { privateRequest } from "../lib/axios"
+
+
+
+export const userLogin = async()=>{
+    try {
+        const response = await privateRequest.get(`users/me`);
+        return response.data;
+    }catch (error) {
+        throw error.response.data;
+    }
+};
+
+
+export const userLoginWithPass = async ({mobile,password})=>{
+    try {
+        const response = await privateRequest.post(`users/login`,{mobile:mobile,password:password});
+        return response.data;
+    }catch (error) {
+        if(error.status == 429)
+        {
+            throw error.response.data.message;
+        }
+        throw error.response.data;
+    }
+};
+
+export const userLogOut = async()=>{
+    try {
+        const response = await privateRequest.post(`users/me/logout`);
+        return response.data;
+    }catch (error) {
+        throw error.response.data;
+    }
+}
