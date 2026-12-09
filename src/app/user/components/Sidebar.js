@@ -1,23 +1,34 @@
 "use client";
-import { LogoutUser } from "@/app/redux/features/LoginSlice";
 import { icons, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
 import { usePathname, useRouter } from "next/navigation";
+import { LogOutUser } from "@/app/hooks/mutations/useLogOut";
+import { useQueryClient } from "@tanstack/react-query";
 
 const Sidebar = () => {
+    const queryClient = useQueryClient();
+    const {mutate} = LogOutUser();
     const router = useRouter();
     const path = usePathname();
     const [pathName , setPathName] = useState(path);
     useEffect(()=>{
         setPathName(path)
     },[path,router])
-    const dispatch = useDispatch();
     const sidebarLinks = [{title:"Dashboard",link:"/user",path:"/user",icon:"LayoutDashboard"},{title:"My Articles",link:"/user/myarticles?page=1",path:"/user/myarticles",icon:"LibraryBig"}
         ,{title:"Add Article",link:"/user/addarticle",path:"/user/addarticle",icon:"SquarePlus"},{title:"Profile",link:"/user/profile",path:"/user/profile",icon:"User"}
     ]; // sidebar Links
-    
+    const logOutHandle = ()=>{
+        mutate(undefined,{
+            onSuccess:()=>{
+                console.log("Logging out")
+                queryClient.refetchQueries({
+                    queryKey:["User"]
+                });
+                router.replace("/")
+            }
+        })
+    }
 
     return (
         <div className="w-full flex flex-col p-[10px] overflow-scroll md:scrollbar-none">
@@ -37,7 +48,7 @@ const Sidebar = () => {
             <div className="w-full flex flex-2 xl:flex-1">
                 <div className="w-full flex justify-start items-start pl-[10px] text-red-500">
                     <div className="flex flex-row justify-start items-center gap-[10px]">
-                        <button onClick={()=>{dispatch(LogoutUser());router.replace("/")}} className="font-medium flex gap-[10px] items-center cursor-pointer"><LogOut strokeWidth={2} width={30} height={30}/>Logout</button>
+                        <button onClick={logOutHandle} className="font-medium flex gap-[10px] items-center cursor-pointer"><LogOut strokeWidth={2} width={30} height={30}/>Logout</button>
                     </div>
                 </div>
             </div>
