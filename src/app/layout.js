@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
-import ButtomNavigation from "./components/BottomNavigation";
+import BottomNavigation from "./components/BottomNavigation";
 import Providers from "./providers";
 import MobileSidebar from "./components/Sidebar/mobileSidebar";
 
@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
         <Providers>
           <Navbar/>
           {children}
-          <ButtomNavigation/>
+          <BottomNavigation/>
           <MobileSidebar/>
         </Providers>
       </body>
