@@ -22,7 +22,7 @@ const Sidebar = () => {
         mutate(undefined,{
             onSuccess:()=>{
                 console.log("Logging out")
-                queryClient.refetchQueries({
+                queryClient.invalidateQueries({
                     queryKey:["User"]
                 });
                 router.replace("/")
