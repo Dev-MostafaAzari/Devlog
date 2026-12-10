@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useSelector , useDispatch } from "react-redux";
-import { loginUser } from "../../redux/features/LoginSlice";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { CircleUserRound, Upload } from "lucide-react";
@@ -10,6 +9,7 @@ import {z} from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { UpdateUser } from "@/app/redux/features/UserSlice";
+import { userLoginMe } from "@/app/hooks/queries/useLoginMe";
 
 const schema = z.object({
     firstname : z.string().min(3,"at least 3 charecters").max(20,"max 20 charecters").regex(/^[A-Za-z]+$/,"Only letters Allowed").optional().or(z.literal("")),
@@ -24,20 +24,17 @@ const schema = z.object({
 
 
 const Profile = () => {
+    const {data,isFetching,isLoading,isError} = userLoginMe();
     const [updateProfile , setUpdateProfile] = useState(false);
     const {register,handleSubmit,reset,formState:{errors}} = useForm({resolver:zodResolver(schema)});
     const dispatch = useDispatch();
-    const {isLogedIn ,data} = useSelector(state => state.loginSlice);
-    const {isUserEdited} = useSelector(state => state.userSlice);
     const router = useRouter();
     useEffect(()=>{
-        dispatch(loginUser());
-        if(!isLogedIn)
+        if(isError)
         {
             router.replace("/")
         }
-    },[isLogedIn,router,isUserEdited])
-
+    },[])
     const onSubmit = (data)=>{
         dispatch(UpdateUser(data));
         setUpdateProfile(false);
@@ -45,7 +42,7 @@ const Profile = () => {
 
     return (
         <>
-            {data ? 
+            {!isLoading || !isFetching ? 
                 <>
                     <div className="UserRouteParent">
                         <form onSubmit={handleSubmit(onSubmit)} className={`w-full flex flex-col gap-[10px] [&_div]:w-full [&>div]:border-b-1 [&>div]:border-gray-400 ${updateProfile ? null : "[&_input]:bg-gray-300/60"}`}>
