@@ -3,12 +3,10 @@ import Image from "next/image";
 import {z} from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSelector , useDispatch } from "react-redux";
-import { RegisterUser } from "../redux/features/RegisterSlice";
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import SignInLoading from "../components/Loading/SignInLoading";
 import AlertRegister from "./components/AlertRegister";
+import { RegisterUser } from "../hooks/mutations/useRegisterUser";
 
 
 const schema = z.object({
@@ -22,31 +20,20 @@ const schema = z.object({
 });
 
 const Register = () => {
-    const {isLoading,isRegistered,error,errorMessage} = useSelector(state => state.registerSlice);
-    const {isLogedIn} = useSelector(state => state.loginSlice);
+    const {mutate,isPending,isError,error} = RegisterUser();
     const {register , handleSubmit , formState:{errors}} = useForm({resolver:zodResolver(schema)});
-    const dispatch = useDispatch();
     const router = useRouter();
-    useEffect(()=>{
-        if(isRegistered)
-        {
-            setTimeout(()=>{
-                router.replace("/")
-            },2000)
-        }
-        if(isLogedIn)
-        {
-            router.replace("/");
-        }
-    },[isRegistered,router])
-    const onSubmit =({name , mobile , password})=>{
-        const userData = {name: name , mobile:mobile , password:password};
-        dispatch(RegisterUser(userData));
+    const onSubmit =(data)=>{
+        mutate(data,{
+            onSuccess:()=>{
+                router.replace("/login")
+            }
+        })
     }
 
     return (
         <div className="MainContainer">
-            {error ? <AlertRegister ErrorMessage={errorMessage}/> : null}
+            {isError ? <AlertRegister ErrorMessage={error.message}/> : null}
             <div className="w-full h-full p-[30px] xl:w-[1366px]">
                 <div className="w-full h-full flex justify-center items-center flex-col lg:flex-row">
                     <div className="w-full h-full hidden flex-2 xl:flex-2 rounded-md overflow-hidden md:flex">
@@ -87,7 +74,7 @@ const Register = () => {
                                 <span>{errors.confirmPassword?.message}</span>
                             </div>
                             <div className="flex justify-center items-center p-[10px]">
-                                <button disabled={isLoading ? true : false}  type="submit" className={`FormSubmitBtn w-[130px] h-[45px] ${isLoading ? "" : "hover:bg-blue-900"}`}>{isLoading ? <SignInLoading/> : "Sign Up"}</button>
+                                <button disabled={isPending ? true : false}  type="submit" className={`FormSubmitBtn w-[130px] h-[45px] ${isPending ? "" : "hover:bg-blue-900"}`}>{isPending ? <SignInLoading/> : "Sign Up"}</button>
                             </div>
                         </form>
                     </div>
