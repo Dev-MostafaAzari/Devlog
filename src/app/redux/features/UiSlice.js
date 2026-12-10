@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 
 const initialState = {
-    sidebar : false,
+    mobileSidebar : false,
 };
 
 
@@ -10,11 +10,11 @@ const UiSlice = createSlice({
     name : "uiSlice",
     initialState,
     reducers : {
-        CloseSidebar : (state)=>{
-            state.sidebar = false;
+        CloseMobileSidebar : (state)=>{
+            state.mobileSidebar = false;
         },
-        OpenSidebar : (state)=>{
-            state.sidebar = true;
+        OpenMobileSidebar : (state)=>{
+            state.mobileSidebar = true;
         }
     },
 });
@@ -23,4 +23,4 @@ const UiSlice = createSlice({
 
 
 export default UiSlice.reducer;
-export const {CloseSidebar , OpenSidebar} = UiSlice.actions;
+export const {CloseMobileSidebar , OpenMobileSidebar} = UiSlice.actions;
