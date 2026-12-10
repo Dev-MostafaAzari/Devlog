@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useSelector , useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { UpdateUser } from "@/app/redux/features/UserSlice";
 import { userLoginMe } from "@/app/hooks/queries/useLoginMe";
+import { OpenProfileEdit , CloseProfileEdit } from "@/app/redux/features/UiSlice";
 
 const schema = z.object({
     firstname : z.string().min(3,"at least 3 charecters").max(20,"max 20 charecters").regex(/^[A-Za-z]+$/,"Only letters Allowed").optional().or(z.literal("")),
@@ -25,7 +26,7 @@ const schema = z.object({
 
 const Profile = () => {
     const {data,isFetching,isLoading,isError} = userLoginMe();
-    const [updateProfile , setUpdateProfile] = useState(false);
+    const {ProfileEdit} = useSelector(state => state.uiSlice);
     const {register,handleSubmit,reset,formState:{errors}} = useForm({resolver:zodResolver(schema)});
     const dispatch = useDispatch();
     const router = useRouter();
@@ -37,7 +38,7 @@ const Profile = () => {
     },[])
     const onSubmit = (data)=>{
         dispatch(UpdateUser(data));
-        setUpdateProfile(false);
+        dispatch(CloseProfileEdit());
     }
 
     return (
@@ -45,7 +46,7 @@ const Profile = () => {
             {!isLoading || !isFetching ? 
                 <>
                     <div className="UserRouteParent">
-                        <form onSubmit={handleSubmit(onSubmit)} className={`w-full flex flex-col gap-[10px] [&_div]:w-full [&>div]:border-b-1 [&>div]:border-gray-400 ${updateProfile ? null : "[&_input]:bg-gray-300/60"}`}>
+                        <form onSubmit={handleSubmit(onSubmit)} className={`w-full flex flex-col gap-[10px] [&_div]:w-full [&>div]:border-b-1 [&>div]:border-gray-400 ${ProfileEdit ? null : "[&_input]:bg-gray-300/60"}`}>
                             <div className="flex p-[10px]">
                                 <h2 className="text-[20px] font-medium">
                                     Personal Information
@@ -64,7 +65,7 @@ const Profile = () => {
                                     }
                                     <div className="flex flex-col justify-center p-[5px] [&_p]:text-center">
                                         <label className="flex justify-end md:justify-start text-[12px] lg:text-[16px]">
-                                            <input {...register("image")} disabled={updateProfile ? undefined : true} type="file" accept="image/*" className="hidden"/>
+                                            <input {...register("image")} disabled={ProfileEdit ? undefined : true} type="file" accept="image/*" className="hidden"/>
                                             <p className="flex gap-[5px] items-center text-gray-700 p-[5px] bg-gray-300 rounded-md border-[1px] border-gray-400 cursor-pointer"><Upload/>Upload image</p>
                                         </label>
                                         <div className="flex justify-end md:justify-start p-[5px]">
@@ -90,17 +91,17 @@ const Profile = () => {
                                     </div>
                                     <div className="flex flex-col">
                                         <p>FirstName<span>{errors.firstname?.message}</span></p>
-                                        <input {...register("firstname")} type="text" disabled={updateProfile ? undefined : true} placeholder={`${data.firstname ? data.firstname : "Firstname"}`}/>
+                                        <input {...register("firstname")} type="text" disabled={ProfileEdit ? undefined : true} placeholder={`${data.firstname ? data.firstname : "Firstname"}`}/>
                                     </div>
                                     <div className="flex flex-col">
                                         <p>LastName<span>{errors.lastname?.message}</span></p>
-                                        <input {...register("lastname")} type="text" disabled={updateProfile ? undefined : true} placeholder={`${data.lastname ? data.lastname : "Lastname"}`}/>
+                                        <input {...register("lastname")} type="text" disabled={ProfileEdit ? undefined : true} placeholder={`${data.lastname ? data.lastname : "Lastname"}`}/>
                                     </div>
                                 </div>
                                 <div className="ProfileInputContainer">
                                     <div className="flex flex-col">
                                         <p>Email<span>{errors.email?.message}</span></p>
-                                        <input {...register("email")} type="text" disabled={updateProfile ? undefined : true} placeholder={`${data.email ? data.email : "example@gmail.com"}`}/>
+                                        <input {...register("email")} type="text" disabled={ProfileEdit ? undefined : true} placeholder={`${data.email ? data.email : "example@gmail.com"}`}/>
                                     </div>
                                     <div className="flex flex-col">
                                         <p>Phone<span>{errors.mobile?.message}</span></p>
@@ -115,26 +116,26 @@ const Profile = () => {
                                 <div className="ProfileInputContainer">
                                     <div className="flex flex-col">
                                         <p>LinkedIn<span>{errors.social_1?.message}</span></p>
-                                        <input {...register("social_1")} type="text" disabled={updateProfile ? undefined : true} placeholder={`${data.social_1 ? data.social_1 : "linkedin.com/mostafaazari"}`}/>
+                                        <input {...register("social_1")} type="text" disabled={ProfileEdit ? undefined : true} placeholder={`${data.social_1 ? data.social_1 : "linkedin.com/mostafaazari"}`}/>
                                     </div>
                                     <div className="flex flex-col">
                                         <p>GitHub<span>{errors.social_2?.message}</span></p>
-                                        <input {...register("social_2")} type="text" disabled={updateProfile ? undefined : true} placeholder={`${data.social_2 ? data.social_2 : "github.com/dev-mostafaAzari"}`}/>
+                                        <input {...register("social_2")} type="text" disabled={ProfileEdit ? undefined : true} placeholder={`${data.social_2 ? data.social_2 : "github.com/dev-mostafaAzari"}`}/>
                                     </div>
                                     <div className="flex flex-col">
                                         <p>Instagram<span>{errors.social_3?.message}</span></p>
-                                        <input {...register("social_3")} type="text" disabled={updateProfile ? undefined : true} placeholder={`${data.social_3 ? data.social_3 : "instagram.com/mostafaazari"}`}/>
+                                        <input {...register("social_3")} type="text" disabled={ProfileEdit ? undefined : true} placeholder={`${data.social_3 ? data.social_3 : "instagram.com/mostafaazari"}`}/>
                                     </div>
                                 </div>
                             </div>
-                            <div className={`flex ${updateProfile ? "justify-between" : "justify-end"} p-[10px] gap-[20px] border-none`}>
-                                {updateProfile ? 
+                            <div className={`flex ${ProfileEdit ? "justify-between" : "justify-end"} p-[10px] gap-[20px] border-none`}>
+                                {ProfileEdit ? 
                                     <>
-                                        <button type="reset" onClick={()=>{reset();setUpdateProfile(false)}} className="FormRestBtn">Cancel</button>
+                                        <button type="reset" onClick={()=>{reset();dispatch(CloseProfileEdit())}} className="FormRestBtn">Cancel</button>
                                         <button type="submit" className="FormSubmitBtn hover:bg-blue-900">Save Changes</button>
                                     </>
                                     :
-                                    <button type="button" onClick={()=>{setUpdateProfile(true)}} className="FormSubmitBtn hover:bg-blue-900">EditProfile</button>
+                                    <button type="button" onClick={()=>{dispatch(OpenProfileEdit())}} className="FormSubmitBtn hover:bg-blue-900">EditProfile</button>
                                 }
                             </div>
                         </form>
