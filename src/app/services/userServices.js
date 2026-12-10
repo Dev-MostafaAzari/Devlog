@@ -33,3 +33,19 @@ export const userLogOut = async()=>{
         throw error.response.data;
     }
 }
+
+export const userRegister = async({name,mobile,password})=>{
+    try {
+        const response = await privateRequest.post(`users/signIn`,{name:name,mobile:mobile,password:password});
+        return response.data;
+    }catch (error) {
+        if(error.status===409)
+        {
+            throw error.response.data
+        }
+        if(error.status == 429)
+        {
+            throw error.response.data.message
+        }
+    }
+}
