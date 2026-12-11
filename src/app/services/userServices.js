@@ -49,3 +49,21 @@ export const userRegister = async({name,mobile,password})=>{
         }
     }
 }
+
+
+export const updateUser = async ({firstname,lastname,email,image,social_1,social_2,social_3})=>{
+    const formData = new FormData();
+    formData.append("firstname",firstname);
+    formData.append("lastname",lastname);
+    formData.append("email",email);
+    formData.append("social_1",social_1);
+    formData.append("social_2",social_2);
+    formData.append("social_3",social_3);
+    formData.append("image",image);
+    try {
+        const response = await privateRequest.put(`users/me/profile`,formData);
+        return response.data
+    } catch (error) {
+        throw error.response.data
+    }
+};
