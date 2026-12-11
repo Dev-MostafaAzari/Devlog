@@ -20,10 +20,13 @@ const Sidebar = () => {
     ]; // sidebar Links
     const logOutHandle = ()=>{
         mutate(undefined,{
-            onSuccess:()=>{
+            onSuccess: async ()=>{
                 console.log("Logging out")
-                queryClient.invalidateQueries({
+                await queryClient.invalidateQueries({
                     queryKey:["User"]
+                });
+                await queryClient.invalidateQueries({
+                    queryKey:["Dashboard"]
                 });
                 router.replace("/")
             }
