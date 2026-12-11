@@ -8,9 +8,10 @@ import ProfileLoading from "./components/ProfileLoading";
 import {z} from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { UpdateUser } from "@/app/redux/features/UserSlice";
+import { UpdateUser } from "@/app/hooks/mutations/useUpdateUser";
 import { userLoginMe } from "@/app/hooks/queries/useLoginMe";
 import { OpenProfileEdit , CloseProfileEdit } from "@/app/redux/features/UiSlice";
+import { useQueryClient } from "@tanstack/react-query";
 
 const schema = z.object({
     firstname : z.string().min(3,"at least 3 charecters").max(20,"max 20 charecters").regex(/^[A-Za-z]+$/,"Only letters Allowed").optional().or(z.literal("")),
@@ -25,7 +26,9 @@ const schema = z.object({
 
 
 const Profile = () => {
+    const queryClient = useQueryClient();
     const {data,isFetching,isLoading,isError} = userLoginMe();
+    const {mutate} = UpdateUser()
     const {ProfileEdit} = useSelector(state => state.uiSlice);
     const {register,handleSubmit,reset,formState:{errors}} = useForm({resolver:zodResolver(schema)});
     const dispatch = useDispatch();
@@ -37,7 +40,14 @@ const Profile = () => {
         }
     },[])
     const onSubmit = (data)=>{
-        dispatch(UpdateUser(data));
+        mutate(data,{
+            onSuccess:()=>{
+                queryClient.invalidateQueries({
+                    queryKey:["User"],
+                });
+                dispatch(CloseProfileEdit());
+            }
+        })
         dispatch(CloseProfileEdit());
     }
 
@@ -76,7 +86,7 @@ const Profile = () => {
                                 <div className="flex justify-end pr-[5px]">
                                     <div className="badge">
                                         <span>Member Since :</span>
-                                        <span>{data.createdAt.split("-")[0]}</span>
+                                        <span>{data?.createdAt.split("-")[0]}</span>
                                     </div>
                                 </div>
                             </div>
