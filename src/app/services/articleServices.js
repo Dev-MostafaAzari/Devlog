@@ -14,4 +14,14 @@ export const createArticle = async ({title,state,category,content,image})=>{
     } catch (error) {
         throw error.response.data;
     }
-}
+};
+
+
+export const dashboardData = async ()=>{
+    try {
+        const response = await privateRequest.get("articles/me/dashboard");
+        return response.data;
+    } catch (error) {
+        throw error.response.data
+    } 
+};
