@@ -2,13 +2,13 @@
 
 import Tiptap from "@/app/user/addarticle/components/TitTap";
 import { FileText, Globe, ImagePlus, LayoutGridCircles, PencilLine } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {z} from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDispatch, useSelector } from "react-redux";
-import { createArticle } from "@/app/redux/features/ArticleSlice";
-import { useRouter } from "next/navigation";
+import { CreatArticle } from "@/app/hooks/mutations/useCreateArticle";
+import { useQueryClient } from "@tanstack/react-query";
 
 //zod schema
 const schema  = z.object({
@@ -22,18 +22,12 @@ const tiptapSchema = z.object({
 });
 
 const AddArticle = () => {
-    const router = useRouter();
     const dispatch = useDispatch();
-    const {isLogedIn} = useSelector(state => state.loginSlice);
+    const queryClient = useQueryClient();
     const {register , handleSubmit, watch, setValue, reset,formState:{errors}} = useForm({resolver:zodResolver(schema),defaultValues:{state : "published"}});
     const [articleContent , setArticleContent] = useState(null);
     const [resetForm , setResetForm] = useState(false);
-    useEffect(()=>{
-        if(!isLogedIn)
-        {
-            router.replace("/");
-        }
-    },[isLogedIn,router])
+    const {mutate} = CreatArticle();
 
     const onSubmit = ({title,category,state,image})=>{
         const article = {
@@ -51,8 +45,18 @@ const AddArticle = () => {
         {
             return;
         }
-        dispatch(createArticle(article));
-    }
+        mutate(article,{
+            onSuccess : async ()=>{
+                await queryClient.invalidateQueries({
+                    queryKey : ["Dashboard"]
+                });
+                await queryClient.invalidateQueries({
+                    queryKey:["Articles"]
+                })
+            }
+        });
+    };
+
     return (
         <div className="UserRouteParent">
             <div className="w-full flex flex-col justify-center">
