@@ -15,7 +15,7 @@ const schema  = z.object({
     title : z.string().min(3,"title must be at least 3 charecters").regex(/^[a-zA-Z]+[0-9]*$/,"Title Must start with letter"),
     category : z.string().regex(/^[a-zA-Z]+$/),
     state : z.enum(["published","draft"],{error:"article state required"}),
-    image : z.custom((files)=> files instanceof FileList).optional().transform((files)=>files?.[0]).refine((file)=> !file || file.size <= 5*1024*1024,"Image must be less than 5MB"),
+    image :z.custom((files)=> files instanceof FileList).refine((files) => files.length > 0, {message: "Image is required"}).transform((files) => files[0]).refine((file) => file.size < 5 * 1024 * 1024, {message: "Image size must be less than 5MB"}),
 });
 const tiptapSchema = z.object({
     content : z.string().min(20,"Content must be at least 20 charecters")
