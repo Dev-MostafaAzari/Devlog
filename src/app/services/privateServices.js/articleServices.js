@@ -1,4 +1,4 @@
-import { privateRequest , publicRequest } from "../lib/axios";
+import { privateRequest , publicRequest } from "../../lib/axios";
 
 
 export const createArticle = async ({title,state,category,content,image})=>{

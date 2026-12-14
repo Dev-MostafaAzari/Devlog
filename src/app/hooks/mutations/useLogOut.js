@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { userLogOut } from "@/app/services/userServices";
+import { userLogOut } from "@/app/services/privateServices.js/userServices";
 
 
 export const LogOutUser = ()=>{

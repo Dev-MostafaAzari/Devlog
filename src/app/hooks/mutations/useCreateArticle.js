@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { createArticle } from "@/app/services/articleServices";
+import { createArticle } from "@/app/services/privateServices.js/articleServices";
 
 
 export const CreatArticle = ()=>{

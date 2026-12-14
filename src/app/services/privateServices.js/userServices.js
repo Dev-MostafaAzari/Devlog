@@ -1,4 +1,4 @@
-import { privateRequest } from "../lib/axios"
+import { privateRequest } from "../../lib/axios"
 
 
 

@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { userRegister } from "@/app/services/userServices";
+import { userRegister } from "@/app/services/privateServices.js/userServices";
 
 
 export const RegisterUser = ()=>{

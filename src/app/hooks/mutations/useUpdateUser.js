@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { updateUser } from "@/app/services/userServices";
+import { updateUser } from "@/app/services/privateServices.js/userServices";
 
 
 

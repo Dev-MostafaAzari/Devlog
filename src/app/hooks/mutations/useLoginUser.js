@@ -1,5 +1,5 @@
 import { useMutation ,useQueryClient} from "@tanstack/react-query";
-import { userLoginWithPass } from "@/app/services/userServices";
+import { userLoginWithPass } from "@/app/services/privateServices.js/userServices";
 
 export const loginUserWithPass = ()=>{
     
