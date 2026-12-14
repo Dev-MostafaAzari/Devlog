@@ -1,4 +1,4 @@
-import { privateRequest , publicRequest } from "../../lib/axios";
+import { privateRequest } from "../../lib/axios";
 
 
 export const createArticle = async ({title,state,category,content,image})=>{
@@ -22,6 +22,16 @@ export const dashboardData = async ()=>{
         const response = await privateRequest.get("articles/me/dashboard");
         return response.data;
     } catch (error) {
-        throw error.response.data
+        throw error.response.data;
     } 
 };
+
+
+export const myArticles = async ({page,accessToken})=>{
+    try {
+        const response = await privateRequest.get(`articles/me/myArticles?page=${page}`,{headers:{Cookie:`accessToken=${accessToken}`}});
+        return response.data;
+    } catch (error) {
+        throw error.response.data;
+    }
+}
