@@ -3,10 +3,10 @@ import LoginRequired from "../../components/loginRequired";
 import { userLoginMe } from "../../hooks/queries/useLoginMe";
 
 const UserLoginGuard = ({children}) => {
-    const {isError,isPending} = userLoginMe();
+    const {isError} = userLoginMe();
     return (
         <>
-        {isError || isPending ? 
+        {isError ? 
             <LoginRequired/>
             :
             (children)
