@@ -1,5 +1,4 @@
 "use client";
-import AlertLogin from "./components/AlertLogin";
 import SignInLoading from "../components/Loading/SignInLoading";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { loginUserWithPass } from "../hooks/mutations/useLoginUser";
 import { useForm } from "react-hook-form";
+import Alert from "../components/Alert/alert";
 
 const UserLogin = () => {
     const queryClient = useQueryClient();
@@ -26,8 +26,8 @@ const UserLogin = () => {
 
     return (
         <div className="MainContainer">
-            {isError ? <AlertLogin ErrorMessage={error}/> : null}
-            <div className="w-full h-full p-[30px] xl:w-[1366px]">
+            <div className="w-full h-full p-[30px] xl:w-[1366px] relative">
+                {isError ? <Alert ErrorMessage={error}/> : null}
                 <div className="w-full h-full flex justify-center items-center flex-col lg:flex-row">
                     <div className="w-full h-full hidden flex-2 xl:flex-2 rounded-md overflow-hidden md:flex items-center">
                         <Image src={"/images/login.jpg"}  quality={100} width={100} height={100} sizes="100vw" alt="pic" className="FormImage"/>
