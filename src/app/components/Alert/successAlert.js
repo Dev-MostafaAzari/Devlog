@@ -16,7 +16,7 @@ const SuccessAlert = ({message}) => {
                     <div className="flex flex-col gap-1.5">
                         <h3 className="text-lg font-semibold text-slate-800">Operation Successful!</h3>
                         <p className="text-sm text-slate-500 leading-relaxed">
-                            Your changes have been saved successfully.
+                           {message}
                         </p>
                     </div>
                 </div>
