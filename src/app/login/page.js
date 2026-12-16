@@ -8,12 +8,14 @@ import { loginUserWithPass } from "../hooks/mutations/useLoginUser";
 import { useForm } from "react-hook-form";
 import Alert from "../components/Alert/alert";
 import SuccessAlert from "../components/Alert/successAlert";
+import { userLoginMe } from "../hooks/queries/useLoginMe";
 
 const UserLogin = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
     const {register,handleSubmit} = useForm();
     const {data,isSuccess,isPending,isError,error,mutate} = loginUserWithPass();
+    const user = userLoginMe();
     const onSubmit = (data)=>{
         mutate(data,{
             onSuccess : ()=>{
@@ -26,7 +28,7 @@ const UserLogin = () => {
             }
         });
     }
-
+    
     return (
         <div className="MainContainer">
             <div className="w-full h-full p-[30px] xl:w-[1366px] relative">
@@ -56,9 +58,15 @@ const UserLogin = () => {
                             <div className="flex justify-end items-center p-[10px]">
                                <Link className="text-blue-500 hover:text-blue-600" href={"/register"}>Create your Account</Link>
                             </div>
-                            <div className="flex justify-center items-center p-[10px]">
-                                <button disabled={isPending ? true : false}  type="submit" className={`FormSubmitBtn w-[130px] h-[45px]  ${isPending ? "" : "hover:bg-blue-900"}`}>{isPending ? <SignInLoading/> : "Login"}</button>
-                            </div>
+                            {user.isSuccess || user.isPending ? 
+                                <div className="flex justify-center items-center p-[10px]">
+                                    <span className={`FormSubmitBtn w-[130px] h-[45px] bg-blue-600/60 text-center cursor-default`}>Login</span>
+                                </div>
+                                :
+                                <div className="flex justify-center items-center p-[10px]">
+                                    <button disabled={isPending ? true : false}  type="submit" className={`FormSubmitBtn w-[130px] h-[45px]  ${isPending ? "" : "hover:bg-blue-900"}`}>{isPending ? <SignInLoading/> : "Login"}</button>
+                                </div>
+                            }
                         </form>
                     </div>
                 </div>
