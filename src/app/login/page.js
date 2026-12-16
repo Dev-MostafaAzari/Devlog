@@ -7,19 +7,22 @@ import { useRouter } from "next/navigation";
 import { loginUserWithPass } from "../hooks/mutations/useLoginUser";
 import { useForm } from "react-hook-form";
 import Alert from "../components/Alert/alert";
+import SuccessAlert from "../components/Alert/successAlert";
 
 const UserLogin = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
     const {register,handleSubmit} = useForm();
-    const {isPending,isError,error,mutate} = loginUserWithPass();
+    const {data,isSuccess,isPending,isError,error,mutate} = loginUserWithPass();
     const onSubmit = (data)=>{
         mutate(data,{
             onSuccess : ()=>{
                 queryClient.refetchQueries({
                     queryKey:["User"]
                 });
-                router.replace("/");
+                setTimeout(()=>{
+                    router.replace("/");
+                },3000)
             }
         });
     }
@@ -27,7 +30,7 @@ const UserLogin = () => {
     return (
         <div className="MainContainer">
             <div className="w-full h-full p-[30px] xl:w-[1366px] relative">
-                {isError ? <Alert ErrorMessage={error}/> : null}
+                {isError ? <Alert ErrorMessage={error}/> : (isSuccess ? <SuccessAlert message={data}/> : null)}
                 <div className="w-full h-full flex justify-center items-center flex-col lg:flex-row">
                     <div className="w-full h-full hidden flex-2 xl:flex-2 rounded-md overflow-hidden md:flex items-center">
                         <Image src={"/images/login.jpg"}  quality={100} width={100} height={100} sizes="100vw" alt="pic" className="FormImage"/>
