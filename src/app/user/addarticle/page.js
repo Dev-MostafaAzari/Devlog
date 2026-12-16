@@ -6,9 +6,9 @@ import { useState } from "react";
 import {z} from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useDispatch, useSelector } from "react-redux";
 import { CreatArticle } from "@/app/hooks/mutations/useCreateArticle";
 import { useQueryClient } from "@tanstack/react-query";
+import SuccessAlert from "@/app/components/Alert/successAlert";
 
 //zod schema
 const schema  = z.object({
@@ -22,12 +22,11 @@ const tiptapSchema = z.object({
 });
 
 const AddArticle = () => {
-    const dispatch = useDispatch();
     const queryClient = useQueryClient();
     const {register , handleSubmit, watch, setValue, reset,formState:{errors}} = useForm({resolver:zodResolver(schema),defaultValues:{state : "published"}});
     const [articleContent , setArticleContent] = useState(null);
     const [resetForm , setResetForm] = useState(false);
-    const {mutate} = CreatArticle();
+    const {mutate,isSuccess,data} = CreatArticle();
 
     const onSubmit = ({title,category,state,image})=>{
         const article = {
@@ -52,14 +51,18 @@ const AddArticle = () => {
                 });
                 await queryClient.invalidateQueries({
                     queryKey:["Articles"]
-                })
+                });
+                reset();
+                setResetForm(!resetForm);
             }
         });
+        
     };
 
     return (
         <div className="UserRouteParent">
             <div className="w-full flex flex-col justify-center">
+                {isSuccess ? <SuccessAlert message={data}/> : null}
                 <div className="w-full p-[10px] gap-[10px] flex justify-start">
                     <div className="flex items-start">
                         <div className="p-[10px] bg-gray-300 rounded-sm">
