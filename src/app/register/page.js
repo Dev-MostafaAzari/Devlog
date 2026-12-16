@@ -5,8 +5,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import SignInLoading from "../components/Loading/SignInLoading";
-import AlertRegister from "./components/AlertRegister";
 import { RegisterUser } from "../hooks/mutations/useRegisterUser";
+import Alert from "../components/Alert/alert";
+import SuccessAlert from "../components/Alert/successAlert";
 
 
 const schema = z.object({
@@ -20,21 +21,23 @@ const schema = z.object({
 });
 
 const Register = () => {
-    const {mutate,isPending,isError,error} = RegisterUser();
+    const {mutate,data,isSuccess,isPending,isError,error} = RegisterUser();
     const {register , handleSubmit , formState:{errors}} = useForm({resolver:zodResolver(schema)});
     const router = useRouter();
     const onSubmit =(data)=>{
         mutate(data,{
             onSuccess:()=>{
-                router.replace("/login")
+                setTimeout(()=>{
+                    router.replace("/login")
+                },3000)
             }
         })
     }
 
     return (
         <div className="MainContainer">
-            {isError ? <AlertRegister ErrorMessage={error.message}/> : null}
             <div className="w-full h-full p-[30px] xl:w-[1366px]">
+                {isError ? <Alert ErrorMessage={error}/> : (isSuccess ? <SuccessAlert message={data}/> : null)}
                 <div className="w-full h-full flex justify-center items-center flex-col lg:flex-row">
                     <div className="w-full h-full hidden flex-2 xl:flex-2 rounded-md overflow-hidden md:flex">
                         <Image src={"/images/register.jpg"}  quality={100} width={100} height={100} sizes="100vw" alt="pic" className="FormImage"/>
