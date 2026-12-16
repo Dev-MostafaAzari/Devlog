@@ -8,6 +8,7 @@ import SignInLoading from "../components/Loading/SignInLoading";
 import { RegisterUser } from "../hooks/mutations/useRegisterUser";
 import Alert from "../components/Alert/alert";
 import SuccessAlert from "../components/Alert/successAlert";
+import { userLoginMe } from "../hooks/queries/useLoginMe";
 
 
 const schema = z.object({
@@ -21,6 +22,7 @@ const schema = z.object({
 });
 
 const Register = () => {
+    const user = userLoginMe();
     const {mutate,data,isSuccess,isPending,isError,error} = RegisterUser();
     const {register , handleSubmit , formState:{errors}} = useForm({resolver:zodResolver(schema)});
     const router = useRouter();
@@ -76,9 +78,15 @@ const Register = () => {
                                 <input {...register("confirmPassword")} type="password" className="FormInputsStyle" placeholder="Confirm Password"/>
                                 <span>{errors.confirmPassword?.message}</span>
                             </div>
-                            <div className="flex justify-center items-center p-[10px]">
-                                <button disabled={isPending ? true : false}  type="submit" className={`FormSubmitBtn w-[130px] h-[45px] ${isPending ? "" : "hover:bg-blue-900"}`}>{isPending ? <SignInLoading/> : "Sign Up"}</button>
-                            </div>
+                            {user.isSuccess || user.isPending ? 
+                                <div className="flex justify-center items-center p-[10px]">
+                                    <span className={`FormSubmitBtn w-[130px] h-[45px] bg-blue-600/60 text-center cursor-default`}>Sign Up</span>
+                                </div>   
+                                :
+                                <div className="flex justify-center items-center p-[10px]">
+                                    <button disabled={isPending ? true : false}  type="submit" className={`FormSubmitBtn w-[130px] h-[45px] ${isPending ? "" : "hover:bg-blue-900"}`}>{isPending ? <SignInLoading/> : "Sign Up"}</button>
+                                </div>
+                            }
                         </form>
                     </div>
                 </div>
