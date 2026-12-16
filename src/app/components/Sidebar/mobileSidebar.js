@@ -90,7 +90,7 @@ const MobileSidebar = () => {
                                         </motion.div>
                                         <motion.div variants={sidebarContent} className="MobileSidebarLinkContainer">
                                             <LibraryBig strokeWidth={2} width={30} height={30}/>
-                                            <Link onClick={()=>{dispatch(CloseMobileSidebar())}} href={"/user/myarticles"}>My Articles</Link>
+                                            <Link onClick={()=>{dispatch(CloseMobileSidebar())}} href={"/user/myarticles?page=1"}>My Articles</Link>
                                         </motion.div>
                                         <motion.div variants={sidebarContent} className="MobileSidebarLinkContainer">
                                             <SquarePlus strokeWidth={2} width={30} height={30}/>
