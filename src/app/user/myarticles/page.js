@@ -33,7 +33,7 @@ const MyArticle = async ({searchParams}) => {
                                                 <span className="text-[#1565c0] p-[4px_10px] text-sm font-semibold bg-[#e3f2fd] rounded-lg">{item.category}</span>
                                             </div>
                                             <h2 className="font-bold text-[#1565c0] text-[20px] p-[0px_20px] truncate">{item.title}</h2>
-                                            <p className="text-sm font-semibold text-[#5b6b80] leading-[1.7] line-clamp-2 lg:line-clamp-4 break-all pl-[20px] pr-[15px]">sdasdasdadadhdghagdhjgahjdgjashdghasdgdssdadajsdajdkjahdkjahdkjhaskdjhakjdhkajsdhkjahsdkjahsdkjahsdkjahsdkjhakdjdsjkahdkjhakdjhaksdjhkajdhkasjdjdhsakjdhkajdhkajsdhkajsdhjahsdkajsdhkjsahdkjasdadasdasdadasdasda</p>
+                                            <p className="text-sm font-semibold text-[#5b6b80] leading-[1.7] line-clamp-2 lg:line-clamp-4 break-all pl-[20px] pr-[15px]">{item.description}</p>
                                             <div className="w-full flex grow justify-between items-end gap-[10px] p-[5px_3px] lg:p-[5px]">
                                                 <div className="flex gap-[5px] text-[10px] lg:text-[14px]">
                                                     <span className="flex items-center gap-[3px] text-gray-600/60  font-sm"><CalendarDays width={15} height={15}/>{(item.createdAt).split("T")[0]}</span>
