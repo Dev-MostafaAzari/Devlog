@@ -1,10 +1,11 @@
 import { privateRequest } from "../../lib/axios";
 
 
-export const createArticle = async ({title,state,category,content,image})=>{
+export const createArticle = async ({title,state,description,category,content,image})=>{
     const formData = new FormData();
     formData.append("title",title);
     formData.append("state",state);
+    formData.append("description",description),
     formData.append("category",category);
     formData.append("image",image);
     formData.append("content",content);

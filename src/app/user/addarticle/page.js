@@ -12,9 +12,10 @@ import SuccessAlert from "@/app/components/Alert/successAlert";
 
 //zod schema
 const schema  = z.object({
-    title : z.string().min(3,"title must be at least 3 charecters").regex(/^[a-zA-Z]+[0-9]*$/,"Title Must start with letter"),
+    title : z.string().trim().min(3,"title must be at least 3 charecters").regex(/^[a-zA-Z0-9][a-zA-Z0-9\s.,!?():'"-]*$/,"Title Must start with letter"),
     category : z.string().regex(/^[a-zA-Z]+$/),
     state : z.enum(["published","draft"],{error:"article state required"}),
+    description: z.string().trim().min(10,"must be at least 10 charecters").regex(/^[a-zA-Z0-9\s.,!?;:'"()\-_/&@#$%+]+$/,"only letter and numbers"),
     image :z.custom((files)=> files instanceof FileList).refine((files) => files.length > 0, {message: "Image is required"}).transform((files) => files[0]).refine((file) => file.size < 5 * 1024 * 1024, {message: "Image size must be less than 5MB"}),
 });
 const tiptapSchema = z.object({
@@ -28,11 +29,12 @@ const AddArticle = () => {
     const [resetForm , setResetForm] = useState(false);
     const {mutate,isSuccess,data} = CreatArticle();
 
-    const onSubmit = ({title,category,state,image})=>{
+    const onSubmit = ({title,category,state,description,image})=>{
         const article = {
             title : title,
             category : category,
             state : state,
+            description : description,
             image : image,
             content : articleContent,
         };
@@ -120,10 +122,11 @@ const AddArticle = () => {
                     </div>
                     {/* description */}
                     <div className="w-full flex flex-col gap-[5px] p-[10px]">
-                        <span>Discription</span>
-                        <textarea rows={4} className="FormInputsStyle">
-
-                        </textarea>
+                        <div className="w-full flex items-center gap-[10px]">
+                            <span>Discription</span>
+                            <p className="text-[12px] text-red-400">{errors.description?.message}</p>
+                        </div>
+                        <textarea {...register("description")} rows={4} className="FormInputsStyle"/>
                     </div>
                     {/* image */}
                     <div className="w-full flex flex-col gap-[5px] p-[10px]">
