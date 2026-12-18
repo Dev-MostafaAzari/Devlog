@@ -78,16 +78,15 @@ const AddArticle = () => {
                 <form onSubmit={handleSubmit(onSubmit)} className="AddArticleForm">
                     <div className="w-full p-[10px] flex flex-col gap-[5px]">
                         <span className="flex gap-[5px] items-center">Title <p className="text-[12px] text-red-400 ">{errors.title?.message}</p></span>
-                        <input {...register("title")} type="text" placeholder="Enter article title..." required/>
+                        <input {...register("title")} className="FormInputsStyle" type="text" placeholder="Enter article title..." required/>
                     </div>
                     <div className="w-full p-[10px] gap-[10px] flex flex-col md:flex-row">
                         {/* category */}
                         <div className="flex-1">
                             <div className="w-full flex flex-col gap-[5px]">
                                 <span className="">Category</span>
-                                <div className="w-full flex gap-[5px] p-[10px] border-gray-400 rounded-md border-[1px]">
-                                    <span><LayoutGridCircles width={25} height={25}/></span>
-                                    <select {...register("category")} name="category" className="w-full outline-none" required>
+                                <div className="w-full flex gap-[5px]">
+                                    <select {...register("category")} name="category" className="FormInputsStyle font-medium" required>
                                         <option value={""} disabled>
                                             Chose a category
                                         </option>
@@ -118,6 +117,13 @@ const AddArticle = () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    {/* description */}
+                    <div className="w-full flex flex-col gap-[5px] p-[10px]">
+                        <span>Discription</span>
+                        <textarea rows={4} className="FormInputsStyle">
+
+                        </textarea>
                     </div>
                     {/* image */}
                     <div className="w-full flex flex-col gap-[5px] p-[10px]">

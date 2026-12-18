@@ -96,12 +96,12 @@
 
     /*AddArticleForm*/
     .AddArticleForm{
-        @apply w-full p-[10px] flex flex-col justify-center [&_span]:font-medium [&_input]:rounded-md [&_input]:border-gray-400 [&_input]:border-[1px] [&_input]:p-[10px]
+        @apply w-full p-[10px] flex flex-col justify-center [&_span]:font-medium [&_input]:rounded-md [&_input]:border-slate-300 [&_input]:border-[1px] [&_input]:p-[10px]
     };
 
     /*AddArticleStateContainer*/
     .AddArticleState{
-        @apply w-full flex border-gray-400 overflow-hidden border-[1px] rounded-md [&_button]:w-full [&_button]:p-[10px] [&_button]:cursor-pointer [&_button]:flex [&_button]:gap-[10px] [&_button]:flex-row [&_button]:items-center [&_button]:justify-center
+        @apply w-full flex border-slate-300 overflow-hidden border-[1px] rounded-md [&_button]:w-full [&_button]:p-[10px] [&_button]:cursor-pointer [&_button]:flex [&_button]:gap-[10px] [&_button]:flex-row [&_button]:items-center [&_button]:justify-center
     }
 
 
