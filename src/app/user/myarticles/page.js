@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import Pagination from "@/app/components/pagination";
 import { dehydrate , QueryClient ,HydrationBoundary } from "@tanstack/react-query";
 import { MyArticles } from "@/app/hooks/queries/useMyArticles";
-import { CalendarDays, ClockCheck } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 const MyArticle = async ({searchParams}) => {
     const cookie = await cookies();
