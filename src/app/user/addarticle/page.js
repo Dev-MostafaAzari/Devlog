@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CreatArticle } from "@/app/hooks/mutations/useCreateArticle";
 import { useQueryClient } from "@tanstack/react-query";
 import SuccessAlert from "@/app/components/Alert/successAlert";
+import Alert from "@/app/components/Alert/alert";
 
 //zod schema
 const schema  = z.object({
@@ -27,7 +28,7 @@ const AddArticle = () => {
     const {register , handleSubmit, watch, setValue, reset,formState:{errors}} = useForm({resolver:zodResolver(schema),defaultValues:{state : "published"}});
     const [articleContent , setArticleContent] = useState(null);
     const [resetForm , setResetForm] = useState(false);
-    const {mutate,isSuccess,data} = CreatArticle();
+    const {mutate,isSuccess,isError,data} = CreatArticle();
 
     const onSubmit = ({title,category,state,description,image})=>{
         const article = {
@@ -64,7 +65,7 @@ const AddArticle = () => {
     return (
         <div className="UserRouteParent">
             <div className="w-full flex flex-col justify-center">
-                {isSuccess ? <SuccessAlert message={data}/> : null}
+                {isSuccess ? <SuccessAlert message={data}/> : (isError ? <Alert ErrorMessage={"Somthing went wrong"}/> : null)}
                 <div className="w-full p-[10px] gap-[10px] flex justify-start">
                     <div className="flex items-start">
                         <div className="p-[10px] bg-gray-300 rounded-sm">
