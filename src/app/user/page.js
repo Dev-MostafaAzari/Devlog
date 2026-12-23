@@ -43,12 +43,12 @@ const Dashboard = () => {
                                 {/* articles part */}
                                 {data?.recent.length ? 
                                     (data.recent.map((item)=>(
-                                        <div key={item.id} className="w-full p-[10px] flex items-center">
-                                            <div className="flex-1">
-                                                <Image src={`${process.env.NEXT_PUBLIC_API_URL_ARTICLE_IMAGE}${item.image}`} width={50} height={50} sizes="100vw" alt="articlePic"/>
+                                        <div key={item.id} className="w-full min-h-[100px] p-[10px] gap-[5px] flex items-center bg-blue-300/15 rounded-md">
+                                            <div className="flex-2 lg:flex-1 h-full relative">
+                                                <Image src={`${process.env.NEXT_PUBLIC_API_URL_ARTICLE_IMAGE}${item.image}`} fill sizes="100vw" className="object-fill" alt="articlePic"/>
                                             </div>
-                                            <div className="flex-2 overflow-hidden">
-                                                <p>{item.title}</p>
+                                            <div className="flex-2 text-center overflow-hidden">
+                                                <p className="font-light lg:font-medium text-slate-600">{item.title}</p>
                                             </div>
                                             <div className="flex-1 flex justify-end">
                                                 <span className={`${item.state === "draft" ? "bg-gray-300" : "bg-amber-300" } p-[5px] rounded-lg text-[10px]`}>{item.state}</span>
