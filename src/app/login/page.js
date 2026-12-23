@@ -19,7 +19,7 @@ const UserLogin = () => {
     const onSubmit = (data)=>{
         mutate(data,{
             onSuccess : ()=>{
-                queryClient.refetchQueries({
+                queryClient.invalidateQueries({
                     queryKey:["User"]
                 });
                 setTimeout(()=>{

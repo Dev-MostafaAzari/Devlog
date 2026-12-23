@@ -2,6 +2,13 @@ import axios from "axios";
 
 //axios instances
 
+//user login with pass instance
+const loginWithPass = axios.create({
+    baseURL : process.env.NEXT_PUBLIC_API_URL,
+    withCredentials : true,
+    timeout : 10000,
+});
+
 //public axios instance
 const publicRequest = axios.create({
     baseURL : process.env.NEXT_PUBLIC_API_URL,
@@ -47,4 +54,4 @@ privateRequest.interceptors.response.use(
 
 
 
-export  {publicRequest,privateRequest};
+export  {publicRequest,privateRequest,loginWithPass};

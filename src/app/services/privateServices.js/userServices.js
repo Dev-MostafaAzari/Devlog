@@ -1,4 +1,4 @@
-import { privateRequest } from "../../lib/axios"
+import { loginWithPass, privateRequest } from "../../lib/axios"
 
 
 
@@ -14,7 +14,7 @@ export const userLogin = async()=>{
 
 export const userLoginWithPass = async ({mobile,password})=>{
     try {
-        const response = await privateRequest.post(`users/login`,{mobile:mobile,password:password});
+        const response = await loginWithPass.post(`users/login`,{mobile:mobile,password:password});
         return response.data;
     }catch (error) {
         if(error.status == 429)
