@@ -1,13 +1,10 @@
 "use client";
 
+import ErrorHandle from "@/app/components/errorHandle";
+
 const Error = ({error,reset}) => {
     return (
-        <div className="ErrorPageContainer">
-            <h3>
-                {error.message}
-            </h3>
-            <button className="ErrorPageBtn" type="button" onClick={()=>reset()}>Try Again</button>
-        </div>
+        <ErrorHandle error={error} reset={reset}/>
     );
 }
  
