@@ -54,7 +54,7 @@ const Articles = async ({searchParams}) => {
                                         </div>
                                     </article>
                                 ))}
-                                <Pagination lastPage={lastPage} currentPage={currentPage} category={searchData.cat}/>
+                                <Pagination lastPage={lastPage} currentPage={currentPage} category={searchData.cat} search={searchData.search}/>
                             </section>
                             :
                             <div className="w-full min-h-[500px] flex justify-center items-center">
