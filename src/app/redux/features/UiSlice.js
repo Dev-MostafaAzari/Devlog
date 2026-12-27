@@ -4,6 +4,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
     mobileSidebar : false,
     ProfileEdit : false,
+    innerCatStatus : false
 };
 
 
@@ -22,6 +23,9 @@ const UiSlice = createSlice({
         },
         OpenProfileEdit:(state)=>{
             state.ProfileEdit = true;
+        },
+        innerCatToggle:(state)=>{
+            state.innerCatStatus = !state.innerCatStatus;
         }
     },
 });
@@ -30,4 +34,4 @@ const UiSlice = createSlice({
 
 
 export default UiSlice.reducer;
-export const {CloseMobileSidebar ,OpenMobileSidebar ,CloseProfileEdit ,OpenProfileEdit} = UiSlice.actions;
+export const {CloseMobileSidebar ,OpenMobileSidebar ,CloseProfileEdit ,OpenProfileEdit,innerCatToggle} = UiSlice.actions;
