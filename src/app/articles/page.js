@@ -5,6 +5,7 @@ import { CalendarDays, ClockCheck } from "lucide-react";
 import Pagination from "../components/pagination";
 import { HydrationBoundary , QueryClient, dehydrate } from "@tanstack/react-query";
 import { allArticles } from "../hooks/queries/useAllArticles";
+import SearchBar from "./components/searchBar";
 
 const Articles = async ({searchParams}) => {
     const searchData = await searchParams;
@@ -23,6 +24,9 @@ const Articles = async ({searchParams}) => {
                                 <span className="text-blue-700 font-bold text-[12px] md:text-[18px] lg:text-[22px]">Articles</span>
                                 <h2 className="font-bold text-gray-800 text-[20px] md:text-[28px] lg:text-[32px]">All Articles</h2>
                                 <p className="text-[12px] md:text-[18px] lg:text-[20px] text-gray-600/60">Expelore our latests articles about web development</p>
+                                <div className="w-full md:hidden">
+                                    <SearchBar/>
+                                </div>
                             </div>
                         </section>
                         <div className="w-full flex justify-between items-center">
