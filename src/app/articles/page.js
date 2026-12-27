@@ -6,6 +6,7 @@ import Pagination from "../components/pagination";
 import { HydrationBoundary , QueryClient, dehydrate } from "@tanstack/react-query";
 import { allArticles } from "../hooks/queries/useAllArticles";
 import SearchBar from "./components/searchBar";
+import InnerCategory from "../components/Category/innerCategory";
 
 const Articles = async ({searchParams}) => {
     const searchData = await searchParams;
@@ -31,6 +32,7 @@ const Articles = async ({searchParams}) => {
                         </section>
                         <div className="w-full flex justify-between items-center">
                             <span className="text-gray-700 font-medium text-[20px]">Articles</span>
+                            <InnerCategory/>
                         </div>
                         <hr className="border-gray-500/50"/>
                         {articles.length?
