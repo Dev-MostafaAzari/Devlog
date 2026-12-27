@@ -1,5 +1,5 @@
 import { LayoutDashboard } from "lucide-react";
-import SearchBar from "./searchBar";
+import SearchBar from "../../components/searchBar";
 import Category from "../../components/Category/category";
 
 const AriticleSidebar = () => {

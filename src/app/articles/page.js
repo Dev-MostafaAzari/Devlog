@@ -5,7 +5,7 @@ import { CalendarDays, ClockCheck } from "lucide-react";
 import Pagination from "../components/pagination";
 import { HydrationBoundary , QueryClient, dehydrate } from "@tanstack/react-query";
 import { allArticles } from "../hooks/queries/useAllArticles";
-import SearchBar from "./components/searchBar";
+import SearchBar from "../components/searchBar";
 import InnerCategory from "../components/Category/innerCategory";
 
 const Articles = async ({searchParams}) => {
