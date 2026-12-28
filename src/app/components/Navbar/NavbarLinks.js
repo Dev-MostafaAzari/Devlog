@@ -45,7 +45,7 @@ const NavbarLinks = () => {
                 <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/articles" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
             </div>
             <div className="flex flex-col">
-                <Link className={`${pathName === "/categoryes" ? "text-blue-900" : ""}`} href={"/"}>Categoryes</Link>
+                <Link className={`${pathName === "/categoryes" ? "text-blue-900" : ""}`} href={"/categoryes"}>Categoryes</Link>
                 <motion.hr variants={linkUnderLine} initial={"init"} animate={pathName === "/categoryes" ? "show" : "hide"} className="border-[1px] border-blue-900"/>
             </div>
             <div className="flex flex-col">
